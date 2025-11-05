@@ -1,12 +1,17 @@
+
 import mongoose from "mongoose";
 
-const connectDB=async()=>{
-    try {
-        mongoose.connection.on('connected',()=>console.log('Database Connected'))
-        await mongoose.connect(`${process.env.MONGODB_URL}/bondly2`)
-    } catch (error) {
-        console.log(error.message)
-    }
-}
+const connectDB = async () => {
+  try {
+    await mongoose.connect(`${process.env.MONGODB_URL}/bondly2`);
+    console.log("✅ Database connected successfully!");
+  } catch (error) {
+    console.error("❌ MongoDB connection error:", error.message);
+    process.exit(1);
+  }
+};
 
-export default connectDB
+export default connectDB;
+
+
+

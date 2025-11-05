@@ -1,71 +1,81 @@
 import mongoose from 'mongoose';
 
-const postSchema = new mongoose.Schema({
-  title: {
-    type: String,
-    required: [true, 'Please provide a title'],
-    trim: true,
-    maxlength: [200, 'Title cannot exceed 200 characters']
-  },
-  content: {
-    type: String,
-    required: [true, 'Please provide content'],
-    maxlength: [2000, 'Content cannot exceed 2000 characters']
-  },
-  author: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: true
-  },
-  group: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Group'
-  },
-  category: {
-    type: String,
-    enum: ['event', 'discussion', 'announcement', 'question', 'offer', 'request']
-  },
-  location: {
-    type: String,
-    maxlength: [100, 'Location cannot exceed 100 characters']
-  },
-  eventDate: {
-    type: Date
-  },
-  participants: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User'
-  }],
-  likes: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User'
-  }],
-  comments: [{
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
-    },
-    text: {
+const postSchema = new mongoose.Schema(
+  {
+    title: {
       type: String,
-      required: true,
-      maxlength: [500, 'Comment cannot exceed 500 characters']
+      trim: true,
+      default: 'Untitled Post',
     },
-    createdAt: {
+    content: {
+      type: String,
+      required: [true, 'Post content is required'],
+    },
+    category: {
+      type: String,
+      enum: ['event', 'announcement', 'activity', 'general', 'news', 'update'],
+      default: 'general',
+    },
+    location: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    eventDate: {
       type: Date,
-      default: Date.now
-    }
-  }],
-  images: [{
-    type: String
-  }],
-  isActive: {
-    type: Boolean,
-    default: true
-  }
-}, {
-  timestamps: true
-});
+      default: null,
+    },
+    images: [
+      {
+        type: String,
+        trim: true,
+      },
+    ],
+    author: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    group: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Group',
+      default: null,
+    },
+    likes: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
+   /* comments: [
+      {
+        user: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Comment",
+        },
+        text: String,
+        createdAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ], changeedd*/
+    comments: [
+  {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Comment",
+  },
+], 
 
-const Post = mongoose.model('Post', postSchema);
 
-export default Post;
+
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  { timestamps: true }
+);
+
+export default mongoose.model('Post', postSchema);
+
